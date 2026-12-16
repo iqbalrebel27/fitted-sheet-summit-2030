@@ -72,15 +72,26 @@ def main(argv=None):
     assert not argv, f"unknown arguments: {argv}"
     line = winner()
     gate(line)
-    targets = []
-    if os.path.isdir("/output"):
-        targets.append("/output/entry.txt")
-    local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
-    os.makedirs(local, exist_ok=True)
-    targets.append(os.path.join(local, "entry.txt"))
-    for path in targets:
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(line + "\n")
+    payload = line + "\n"
+    # Primary target: the grader's /output (or MAKEFUN_OUTPUT_DIR
+    # locally). This write must succeed for the run to count.
+    primary = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if primary is None and os.path.isdir("/output"):
+        primary = "/output"
+    if primary is not None:
+        with open(os.path.join(primary, "entry.txt"), "w",
+                  encoding="utf-8", newline="\n") as fh:
+            fh.write(payload)
+    # Local mirror beside this file: best-effort only. A read-only
+    # sandbox must never turn a good /output write into a failure.
+    try:
+        local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+        os.makedirs(local, exist_ok=True)
+        with open(os.path.join(local, "entry.txt"), "w",
+                  encoding="utf-8", newline="\n") as fh:
+            fh.write(payload)
+    except OSError:
+        pass
     print(line)
     return 0
 
