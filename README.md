@@ -5,8 +5,8 @@
 [![reward](https://make.fun/badge/u-bryanphan-the-funniest-2030-prediction-in-one-line-52acb5b1/iqbalrebel27/fitted-sheet-summit-2030/reward.svg)](https://make.fun/bounty/u-bryanphan-the-funniest-2030-prediction-in-one-line-52acb5b1?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-the-funniest-2030-prediction-in-one-line-52acb5b1)
 
 Entry for the make.fun bounty "The Funniest 2030 Prediction in One
-Line": `main.ts` (Node 22, the harness entry point; `main.py` is the
-identical Python twin) runs a deterministic tournament over sixteen
+Line": `main.py` (the sole entry point, Python 3 stdlib) runs a
+deterministic tournament over sixteen
 original candidate predictions — each scored out of 20 on funny,
 plausible, wholesome, economy and fresh, mirroring the judge's
 criteria order (wit, believability, wholesomeness, punch) — asserts
@@ -23,10 +23,9 @@ escalated to a family ritual, with the funny word last.
 ## Run it
 
 ```sh
-node main.ts
+python3 main.py
 cat output/entry.txt
-node main.ts --tournament      # ranked candidate table, writes nothing
-python3 main.py                # identical Python twin
+python3 main.py --tournament  # ranked candidate table, writes nothing
 ```
 
 ---
